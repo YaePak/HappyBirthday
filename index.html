@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chúc mừng sinh nhật, Hồng Hạ!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="birthday.css">
+<script defer src="birthday.js"></script>
+</head>
+<body>
+<header><span class="header-mark" aria-hidden="true"><span>✧</span> ❧ <span>✧</span></span><button id="music" type="button" aria-pressed="false">♪ Bật nhạc</button></header>
+<main>
+<section id="greeting" class="postcard intro" aria-labelledby="wish">
+  <div class="bokeh" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="bunting" aria-hidden="true"><svg viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M0,1 Q50,41 100,1"/></svg></div>
+  <div class="corner a" aria-hidden="true">❧</div><div class="corner b" aria-hidden="true">❧</div>
+  <div class="scene">
+    <span class="tree-glow" aria-hidden="true"></span>
+    <span class="star-glow" aria-hidden="true"></span>
+    <canvas id="tree" width="800" height="700" role="img" aria-label="Cây thông xanh treo đèn vàng, quả châu đỏ và ngôi sao"></canvas>
+    <div class="lights" aria-hidden="true"></div>
+    <span class="spark s1" aria-hidden="true" style="--sd:0s">✦</span><span class="spark s2" aria-hidden="true" style="--sd:.45s">✦</span><span class="spark s3" aria-hidden="true" style="--sd:.9s">✦</span><span class="spark s4" aria-hidden="true" style="--sd:1.35s">✦</span>
+    <img class="scene-cat" src="image/mewmew.gif" alt="" aria-hidden="true">
+    <span class="tag first">Hồng Hạ</span><span class="tag second">Lùn</span><span class="tag third">Bé lười biếng</span>
+  </div>
+  <h1 id="wish">Chúc mừng sinh nhật, <em>Hồng Hạ!</em></h1>
+  <button id="open" type="button"><span aria-hidden="true">✉</span> Mở thư</button>
+  <div class="finish" aria-hidden="true">✦</div>
+  <div class="snow" aria-hidden="true"></div>
+</section>
+
+<section id="inside" class="postcard party" hidden aria-labelledby="party-title">
+  <div class="party-bar">
+    <button id="back" type="button">← Về cây thông</button>
+  </div>
+  <h2 id="party-title" class="party-title">Chúc mừng sinh nhật, <em>Hồng Hạ!</em></h2>
+  <div class="stage">
+    <div class="float-photos" aria-hidden="true">
+      <img class="fp fp1" src="image/1796987700585_135959881899415334_1565015085349918845_f343c5bee0f59636a40bdc771376f06e.jpg" alt="">
+      <img class="fp fp2" src="image/1796987801491_135959881899415334_1565015085349918845_0672b8932fffb18c2b762c0304ae8f32.jpg" alt="">
+      <img class="fp fp3" src="image/1796987814422_135959881899415334_1565015085349918845_47749def08ef19e3d443540fdd8313d6.jpg" alt="">
+    </div>
+    <img class="balloon" src="image/giftbox.png" alt="" aria-hidden="true">
+    <div class="cake-wrap">
+      <canvas id="cake" width="480" height="420" role="img" aria-label="Bánh sinh nhật hai tầng phủ kem trắng, có dâu đỏ, lá xanh và ba ngọn nến nhỏ"></canvas>
+      <span class="flame f1" aria-hidden="true"></span><span class="flame f2" aria-hidden="true"></span><span class="flame f3" aria-hidden="true"></span>
+      <button id="envelope" class="envelope" type="button" aria-label="Mở bức thư" aria-haspopup="dialog"><img src="image/letters.png" alt=""></button>
+      <img class="pointer" src="image/cursor.png" alt="" aria-hidden="true">
+      <img class="sleepy-cat" src="image/mewmew.gif" alt="" aria-hidden="true">
+    </div>
+    <p class="hint">💌 Nhấn vào bức thư để mở</p>
+  </div>
+  <section class="memories" aria-labelledby="memories-title">
+    <h3 id="memories-title">Góc kỷ niệm</h3>
+    <div class="photo-grid">
+      <figure class="photo"><img src="image/1796987700585_135959881899415334_1565015085349918845_f343c5bee0f59636a40bdc771376f06e.jpg" alt="Ảnh kỷ niệm 1" width="1080" height="1620" decoding="async"></figure>
+      <figure class="photo"><img src="image/1796987801491_135959881899415334_1565015085349918845_0672b8932fffb18c2b762c0304ae8f32.jpg" alt="Ảnh kỷ niệm 2" width="1080" height="1934" decoding="async"></figure>
+      <figure class="photo"><img src="image/1796987814422_135959881899415334_1565015085349918845_47749def08ef19e3d443540fdd8313d6.jpg" alt="Ảnh kỷ niệm 3" width="1080" height="1870" decoding="async"></figure>
+    </div>
+  </section>
+  <img class="paw" src="image/handsCat.png" alt="" aria-hidden="true">
+</section>
+</main>
+
+<div class="wrapperLetterForm" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <button class="close-letter" type="button" aria-label="Đóng thư">×</button>
+        <div class="boxLetter">
+            <div class="formLetter">
+                <div class="heartLetter"><div class="heartLetterItem"></div></div>
+                <div class="heartLetter"><div class="heartLetterItem"></div></div>
+                <div class="wrapperLetter">
+                    <div class="giftbox">
+                        <span class="gift-emoji">🎁</span>
+                    </div>
+                    <div class="textLetter">
+                        <h2 id="letterTitle"></h2>
+                        <p class="contentLetter"></p>
+                        <div class="heartAnimation">💗💗💗</div>
+                    </div>
+                </div>
+            </div>
+            <div class="before"></div>
+        </div>
+</div>
+<audio id="bgMusic" loop preload="auto">
+  <source src="audio/YTSave.to_YouTube_Media_F074LkX6zr4_MIN-x-VINCOM-HOÀ-NHỊP-GIÁNG-SINH-OFFICIAL-MUSIC-VIDEO_009_256k.m4a" type="audio/mp4">
+  <source src="audio/nhac-nen.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
