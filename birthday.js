@@ -3,11 +3,11 @@ const contentTxt="Chúc mừng sinh nhật LÙN.\n🌸 Chúc tuổi mới của 
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = s => document.querySelector(s);
-const greeting=$('#greeting'), inside=$('#inside'), openBtn=$('#open'), backBtn=$('#back'), envelope=$('#envelope');
+const greeting=$('#greeting'), story=$('#story'), inside=$('#inside'), openBtn=$('#open'), storyBackBtn=$('#storyBack'), toCakeBtn=$('#toCake'), backBtn=$('#back'), envelope=$('#envelope');
 const letterForm=$('.wrapperLetterForm'), closeBtn=letterForm.querySelector('.close-letter');
 const h2El=letterForm.querySelector('.textLetter h2'), pEl=letterForm.querySelector('.contentLetter');
 const audio=$('#bgMusic'), musicBtn=$('#music');
-let switching=false, typingTimer=null, partyTimers=[], musicMuted=false;
+let switching=false, typingTimer=null, partyTimers=[], musicMuted=false, current=greeting;
 
 // music
 function setMusicUI(on){musicBtn.setAttribute('aria-pressed',String(on));musicBtn.textContent=on?'♪ Nhạc: bật':'♪ Bật nhạc';}
@@ -43,23 +43,27 @@ function startParty(){ if(motion.matches) return;
   partyTimers.push(setTimeout(()=>{inside.classList.add('is-live');envelope.classList.add('flown');
     partyTimers.push(setTimeout(()=>inside.classList.add('is-ready'),1700));},500)); }
 
-async function changeScreen(open){
-  if(switching) return; switching=true;
+async function goTo(to,focusEl){
+  if(switching||to===current) return; switching=true;
   try{
-    const from=open?greeting:inside, to=open?inside:greeting;
-    if(open) startMusic();
+    const from=current;
+    startMusic();
     if(!motion.matches) await from.animate([{opacity:1},{opacity:0}],{duration:350,easing:'ease'}).finished;
-    from.hidden=true; to.hidden=false; window.scrollTo(0,0);
-    if(open) greeting.classList.remove('intro');
-    if(open) resetParty(); else { clearParty(); closeLetter(false); }
-    (open?backBtn:openBtn).focus({preventScroll:true});
+    closeLetter(false);
+    if(from===inside) clearParty();
+    from.hidden=true; to.hidden=false; current=to; window.scrollTo(0,0);
+    if(from===greeting) greeting.classList.remove('intro');
+    if(to===inside) resetParty();
+    if(focusEl) focusEl.focus({preventScroll:true});
     if(!motion.matches) await to.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease'}).finished;
-    if(open) startParty();
+    if(to===inside) startParty();
   } finally { switching=false; }
 }
-openBtn.addEventListener('click',()=>changeScreen(true));
-backBtn.addEventListener('click',()=>changeScreen(false));
-motion.addEventListener('change',()=>{ if(!inside.hidden) resetParty(); if(isLetterOpen()) funcTimeoutLetter(); });
+openBtn.addEventListener('click',()=>goTo(story,toCakeBtn));
+storyBackBtn.addEventListener('click',()=>goTo(greeting,openBtn));
+toCakeBtn.addEventListener('click',()=>goTo(inside,backBtn));
+backBtn.addEventListener('click',()=>goTo(story,toCakeBtn));
+motion.addEventListener('change',()=>{ if(current===inside) resetParty(); if(isLetterOpen()) funcTimeoutLetter(); });
 
 function drawing(id) {
   const ctx = document.getElementById(id).getContext('2d');
@@ -179,14 +183,23 @@ function addBunting(){const box=$('.bunting');const colors=['#a8443d','#2f5d45',
   for(let i=0;i<n;i++){const t=(i+.5)/n,y=1+80*t*(1-t);const p=document.createElement('i');
     p.style.left=(t*100)+'%';p.style.top=y.toFixed(1)+'px';p.style.setProperty('--c',colors[i%3]);p.style.setProperty('--fd',(-((i*0.23)%3.2)).toFixed(2)+'s');box.appendChild(p);}}
 
-function addSnow(){const box=$('.snow');const n=matchMedia('(max-width:720px)').matches?16:28;
-  for(let i=0;i<n;i++){const f=document.createElement('i');const flake=i%3===0;f.textContent=flake?'❄':'•';const dur=9+Math.random()*7;
-    f.style.left=(Math.random()*100).toFixed(1)+'%';f.style.fontSize=((flake?10:8)+Math.random()*8).toFixed(0)+'px';
-    f.style.animationDuration=dur.toFixed(1)+'s';f.style.animationDelay=(-Math.random()*dur).toFixed(1)+'s';
-    f.style.setProperty('--drift',(Math.random()*60-30).toFixed(0)+'px');f.style.opacity=(.55+Math.random()*.4).toFixed(2);box.appendChild(f);}}
+function mountArt(){document.querySelectorAll('[data-art]').forEach(el=>{const t=document.getElementById('art-'+el.dataset.art);if(t&&!el.firstElementChild) el.appendChild(t.content.cloneNode(true));});}
 
-function paintCake(){
-  const {ctx,ellipse}=drawing('cake');
+function addPrints(){const box=$('.prints');if(!box) return;const small=matchMedia('(max-width:720px)').matches;const n=small?4:7;const x0=small?76:77,x1=small?62:57;
+  for(let i=0;i<n;i++){const t=i/(n-1);const p=document.createElement('span');p.className='hoof';
+    p.style.left=(x0+(x1-x0)*t).toFixed(1)+'%';p.style.bottom=(2.5+2.2*Math.sin(Math.PI*t)+(i%2?0.9:-0.9)).toFixed(1)+'%';
+    p.style.setProperty('--pi',i);box.appendChild(p);}}
+
+function addSnow(){const box=$('.snow');const small=matchMedia('(max-width:720px)').matches;const r=(a,b)=>a+Math.random()*(b-a);
+  const layers=[{cls:'far',n:small?8:16,size:[8,11],dur:[16,24],drift:[-10,10],ch:'•',op:[.45,.7]},
+                {cls:'near',n:small?4:9,size:[10,14],dur:[9,13],drift:[30,80],ch:'❄',op:[.7,.92]}];
+  for(const L of layers) for(let i=0;i<L.n;i++){const f=document.createElement('i');f.className=L.cls;f.textContent=L.ch;const dur=r(L.dur[0],L.dur[1]);
+    f.style.left=r(0,100).toFixed(1)+'%';f.style.fontSize=r(L.size[0],L.size[1]).toFixed(0)+'px';
+    f.style.animationDuration=dur.toFixed(1)+'s';f.style.animationDelay=(-r(0,dur)).toFixed(1)+'s';
+    f.style.setProperty('--drift',r(L.drift[0],L.drift[1]).toFixed(0)+'px');f.style.opacity=r(L.op[0],L.op[1]).toFixed(2);box.appendChild(f);}}
+
+function paintCake(id){
+  const {ctx,ellipse}=drawing(id);
   ellipse(120,200,78,6,'#9c7a4a2e');                       // shadow
   ctx.fillStyle='#d9c39a';ctx.fillRect(111,176,18,20);       // stand stem
   ellipse(120,196,34,6,'#e6d3ad');                            // foot
@@ -219,4 +232,4 @@ function paintCake(){
   }
 }
 
-paintTree(); addTreeLights(); addBunting(); addSnow(); paintCake();
+mountArt(); paintTree(); addTreeLights(); addBunting(); addSnow(); addPrints(); paintCake('cake'); paintCake('cakeMini');

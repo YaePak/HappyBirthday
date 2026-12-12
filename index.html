@@ -16,24 +16,75 @@
   <div class="bokeh" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="bunting" aria-hidden="true"><svg viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M0,1 Q50,41 100,1"/></svg></div>
   <div class="corner a" aria-hidden="true">❧</div><div class="corner b" aria-hidden="true">❧</div>
-  <div class="scene">
-    <span class="tree-glow" aria-hidden="true"></span>
-    <span class="star-glow" aria-hidden="true"></span>
-    <canvas id="tree" width="800" height="700" role="img" aria-label="Cây thông xanh treo đèn vàng, quả châu đỏ và ngôi sao"></canvas>
-    <div class="lights" aria-hidden="true"></div>
-    <span class="spark s1" aria-hidden="true" style="--sd:0s">✦</span><span class="spark s2" aria-hidden="true" style="--sd:.45s">✦</span><span class="spark s3" aria-hidden="true" style="--sd:.9s">✦</span><span class="spark s4" aria-hidden="true" style="--sd:1.35s">✦</span>
-    <img class="scene-cat" src="image/mewmew.gif" alt="" aria-hidden="true">
-    <span class="tag first">Hồng Hạ</span><span class="tag second">Lùn</span><span class="tag third">Bé lười biếng</span>
+  <div class="winter">
+    <svg class="hills" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#d5ddc4"><path d="M90 78 l14 -36 l14 36z"/><path d="M128 74 l10 -26 l10 26z"/><path d="M842 72 l12 -32 l12 32z"/><path d="M880 76 l9 -22 l9 22z"/></g>
+      <path d="M0 80 Q160 40 330 70 T660 62 T1000 58 V140 H0Z" fill="#f6eedd"/>
+      <path d="M0 106 Q220 82 450 100 T1000 92 V140 H0Z" fill="#fffdf7"/>
+    </svg>
+    <div class="house-wrap" aria-hidden="true"><div class="house-art" data-art="house"></div><div class="house-cat" data-art="cat"></div></div>
+    <div class="deer-wrap" aria-hidden="true"><div class="sleigh-art" data-art="sleigh"></div><div class="deer-art" data-art="reindeer"></div></div>
+    <div class="prints" aria-hidden="true"></div>
+    <div class="scene">
+      <span class="tree-glow" aria-hidden="true"></span>
+      <span class="star-glow" aria-hidden="true"></span>
+      <canvas id="tree" width="800" height="700" role="img" aria-label="Cây thông xanh treo đèn vàng, quả châu đỏ và ngôi sao"></canvas>
+      <div class="lights" aria-hidden="true"></div>
+      <span class="spark s1" aria-hidden="true" style="--sd:0s">✦</span><span class="spark s2" aria-hidden="true" style="--sd:.45s">✦</span><span class="spark s3" aria-hidden="true" style="--sd:.9s">✦</span><span class="spark s4" aria-hidden="true" style="--sd:1.35s">✦</span>
+      <span class="tag first">Hồng Hạ</span><span class="tag second">Lùn</span><span class="tag third">Bé lười biếng</span>
+    </div>
   </div>
   <h1 id="wish">Chúc mừng sinh nhật, <em>Hồng Hạ!</em></h1>
-  <button id="open" type="button"><span aria-hidden="true">✉</span> Mở thư</button>
+  <button id="open" type="button"><span aria-hidden="true">❄</span> Theo dấu chân tuần lộc</button>
   <div class="finish" aria-hidden="true">✦</div>
   <div class="snow" aria-hidden="true"></div>
 </section>
 
+<section id="story" class="postcard story" hidden aria-labelledby="story-title">
+  <div class="corner a" aria-hidden="true">❧</div><div class="corner b" aria-hidden="true">❧</div>
+  <h2 id="story-title" class="story-title">Chuyến giao thư đêm Noel</h2>
+  <div class="panels">
+    <figure class="panel p1">
+      <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">1</span>
+      <div class="panel-art" role="img" aria-label="Chú mèo từ căn nhà gỗ chạy ra, nhón chân đặt phong bì có dấu tim lên xe trượt của tuần lộc">
+        <div class="st st-house" data-art="house" style="--i:1"></div>
+        <div class="st st-sleigh flip" data-art="sleigh" style="--i:2"></div>
+        <div class="st st-deer flip" data-art="reindeer" style="--i:3"></div>
+        <div class="st st-cat" data-art="cat" style="--i:4"></div>
+        <img class="st st-env" src="image/letters.png" alt="" style="--i:5">
+      </div>
+      <figcaption>“Chuyến cuối nha! Còn một lá thư sinh nhật cần giao.”</figcaption>
+    </figure>
+    <figure class="panel p2">
+      <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">2</span>
+      <div class="panel-art" role="img" aria-label="Tuần lộc dừng dưới cây thông, ngước nhìn ba bảng tên; chú mèo ló đầu khỏi xe trượt">
+        <div class="st st-tree" style="--i:1"><div data-art="tree"></div><span class="mini-tag m1">Hồng Hạ</span><span class="mini-tag m2">Lùn</span><span class="mini-tag m3">Bé lười biếng</span></div>
+        <div class="st st-deer look-up" data-art="reindeer" style="--i:2"></div>
+        <div class="st st-cat" data-art="cat" style="--i:3"></div>
+        <div class="st st-sleigh" data-art="sleigh" style="--i:4"></div>
+      </div>
+      <figcaption>“Hồng Hạ, Lùn, Bé lười biếng… Đúng nhà rồi, cả ba tên đều là của bạn ấy!”</figcaption>
+    </figure>
+    <figure class="panel p3">
+      <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">3</span>
+      <div class="panel-art" role="img" aria-label="Chú mèo đặt phong bì cạnh chiếc bánh kem trắng, tuần lộc cúi đầu làm chiếc chuông nhỏ trên khăn rung nhẹ">
+        <div class="st st-deer flip bow" data-art="reindeer" style="--i:1"></div>
+        <div class="st st-cake" style="--i:2"><canvas id="cakeMini" width="480" height="420" aria-hidden="true"></canvas><span class="flame f1" aria-hidden="true"></span><span class="flame f2" aria-hidden="true"></span><span class="flame f3" aria-hidden="true"></span></div>
+        <img class="st st-env" src="image/letters.png" alt="" style="--i:3">
+        <div class="st st-cat flip" data-art="cat" style="--i:4"></div>
+      </div>
+      <figcaption>“Hồng Hạ ơi, vào thổi nến rồi mở thư nha!”</figcaption>
+    </figure>
+  </div>
+  <div class="story-nav">
+    <button id="storyBack" type="button">← Về cây thông</button>
+    <button id="toCake" type="button">Đến chỗ bánh kem →</button>
+  </div>
+</section>
+
 <section id="inside" class="postcard party" hidden aria-labelledby="party-title">
   <div class="party-bar">
-    <button id="back" type="button">← Về cây thông</button>
+    <button id="back" type="button">← Về trang truyện</button>
   </div>
   <h2 id="party-title" class="party-title">Chúc mừng sinh nhật, <em>Hồng Hạ!</em></h2>
   <div class="stage">
@@ -63,6 +114,77 @@
   <img class="paw" src="image/handsCat.png" alt="" aria-hidden="true">
 </section>
 </main>
+
+<template id="art-house"><svg class="art house" viewBox="0 -26 120 136" aria-hidden="true">
+  <g class="smoke" fill="#efe6d6"><circle cx="86" cy="6" r="4"/><circle cx="88" cy="-4" r="5"/><circle cx="85" cy="-15" r="6"/></g>
+  <rect x="80" y="18" width="12" height="26" fill="#8a4b38"/><rect x="78" y="14" width="16" height="6" rx="3" fill="#fffdf7"/>
+  <rect x="18" y="48" width="84" height="56" fill="#9c6a45"/>
+  <g stroke="#7d5235" stroke-width="1.5"><line x1="18" y1="60" x2="102" y2="60"/><line x1="18" y1="72" x2="102" y2="72"/><line x1="18" y1="84" x2="102" y2="84"/><line x1="18" y1="96" x2="102" y2="96"/></g>
+  <circle class="window-glow" cx="41" cy="74" r="24" fill="#ffd77a" opacity=".35"/>
+  <path d="M8 54 L60 16 L112 54 Z" fill="#7a3b30"/>
+  <path d="M60 11 L104 47 Q99 53 93 48 Q88 54 82 48 Q76 53 70 48 Q65 54 59 48 Q53 53 47 48 Q42 54 36 48 Q30 53 24 48 Q20 52 16 47 Z" fill="#fffdf7"/>
+  <rect x="30" y="64" width="22" height="20" rx="2" fill="#ffd77a" stroke="#5b3424" stroke-width="2"/>
+  <rect x="33.5" y="77" width="3" height="6" fill="#fff4dc"/><ellipse class="candle-flame" cx="35" cy="74.5" rx="1.7" ry="2.8" fill="#f2a33a"/>
+  <path d="M41 64 V84 M30 74 H52" stroke="#7d5235" stroke-width="1.6"/>
+  <rect x="28" y="84" width="26" height="4" rx="2" fill="#fffdf7"/>
+  <rect x="66" y="70" width="18" height="34" rx="2" fill="#5b3424"/>
+  <circle cx="75" cy="78" r="4.5" fill="none" stroke="#2f5d45" stroke-width="2.5"/><circle cx="75" cy="82.5" r="1.3" fill="#a8443d"/><circle cx="80.5" cy="88" r="1.5" fill="#e2b85c"/>
+  <ellipse cx="60" cy="105" rx="60" ry="6" fill="#fffdf7"/>
+</svg></template>
+
+<template id="art-reindeer"><svg class="art reindeer" viewBox="0 0 120 120" aria-hidden="true">
+  <g fill="#7a4e30"><rect x="40" y="80" width="7" height="28" rx="3"/><rect x="84" y="80" width="7" height="28" rx="3"/></g>
+  <ellipse cx="68" cy="74" rx="34" ry="18" fill="#a8703f"/><ellipse cx="66" cy="83" rx="22" ry="7" fill="#e8cfa6"/><ellipse cx="102" cy="64" rx="6" ry="4.5" fill="#e8cfa6"/>
+  <g fill="#94603a"><rect x="50" y="82" width="7" height="27" rx="3"/><rect x="74" y="82" width="7" height="27" rx="3"/></g>
+  <g fill="#3d2a1e"><rect x="39" y="104" width="9" height="5" rx="2"/><rect x="49" y="105" width="9" height="5" rx="2"/><rect x="73" y="105" width="9" height="5" rx="2"/><rect x="83" y="104" width="9" height="5" rx="2"/></g>
+  <path d="M36 72 L30 46 L46 42 L54 70 Z" fill="#a8703f"/>
+  <path class="scarf-tail" d="M45 58 L53 79 L46 81 L40 60 Z" fill="#a8343a"/>
+  <path d="M45 81 l-1 4 M48.5 80.3 l0 4 M52 79.5 l1 4" stroke="#a8343a" stroke-width="1.5"/>
+  <path d="M28 52 Q41 59 53 52 L54 61 Q41 68 27 61 Z" fill="#a8343a"/><path d="M29 56.5 Q41 62.5 53 56.5" stroke="#e9c46a" stroke-width="1.4" fill="none"/>
+  <g class="bell"><circle cx="40" cy="66" r="4" fill="#e2b85c" stroke="#b8862f"/><circle cx="40" cy="68" r="1.1" fill="#7a5520"/></g>
+  <g class="head">
+    <g fill="none" stroke="#6b4426" stroke-width="3" stroke-linecap="round"><path d="M28 30 Q26 18 32 9 M29 21 Q22 17 20 11 M31 14 Q36 11 38 6"/><path d="M38 30 Q42 18 50 12 M44 21 Q50 21 54 16"/></g>
+    <g class="ear"><ellipse cx="44" cy="33" rx="8" ry="3.5" transform="rotate(-25 44 33)" fill="#a8703f"/><ellipse cx="44" cy="33" rx="5" ry="1.8" transform="rotate(-25 44 33)" fill="#e8b48a"/></g>
+    <ellipse cx="30" cy="40" rx="14" ry="12" fill="#a8703f"/><ellipse cx="18" cy="46" rx="9" ry="7" fill="#c48b56"/>
+    <circle cx="11" cy="45" r="4" fill="#c0392b"/><circle cx="9.8" cy="43.6" r="1.2" fill="#f5a29a"/>
+    <circle cx="28" cy="36" r="2.3" fill="#2b1d14"/><circle cx="28.8" cy="35.2" r=".7" fill="#fff"/>
+    <ellipse cx="24" cy="44" rx="3" ry="1.8" fill="#f2a1a1" opacity=".7"/>
+  </g>
+</svg></template>
+
+<template id="art-sleigh"><svg class="art sleigh" viewBox="0 0 120 80" aria-hidden="true">
+  <rect x="40" y="12" width="22" height="24" fill="#2f5d45"/><rect x="49" y="12" width="4" height="24" fill="#e9c46a"/><path d="M51 12 q-8 -9 -11 -1 z M51 12 q8 -9 11 -1 z" fill="#e9c46a"/>
+  <rect x="64" y="18" width="20" height="18" fill="#e8d3a0"/><rect x="72" y="18" width="4" height="18" fill="#a8443d"/>
+  <rect x="86" y="8" width="18" height="28" fill="#c0453d"/><rect x="86" y="18" width="18" height="4" fill="#fff4dc"/>
+  <path d="M106 34 H26 Q12 34 10 24 Q4 32 8 44 Q12 60 28 60 H98 Q108 60 108 48 Z" fill="#a8343a"/>
+  <path d="M20 41 H104" stroke="#e2b85c" stroke-width="2"/><circle cx="22" cy="48" r="5" fill="none" stroke="#e2b85c" stroke-width="1.8"/>
+  <g stroke="#c49a4c" stroke-width="3"><line x1="36" y1="60" x2="36" y2="69"/><line x1="92" y1="60" x2="92" y2="69"/></g>
+  <path d="M114 70 H20 Q6 70 6 58" fill="none" stroke="#c49a4c" stroke-width="4" stroke-linecap="round"/>
+</svg></template>
+
+<template id="art-cat"><svg class="art cat" viewBox="0 0 80 84" aria-hidden="true">
+  <path class="cat-tail" d="M50 66 Q70 64 66 46 Q64 38 70 33" fill="none" stroke="#4a3628" stroke-width="8" stroke-linecap="round"/>
+  <path class="cat-tail" d="M50 66 Q70 64 66 46 Q64 38 70 33" fill="none" stroke="#fff6e8" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="38" cy="58" rx="16" ry="18" fill="#fff6e8" stroke="#4a3628" stroke-width="2"/><path d="M25 52 Q31 45 40 49 Q36 58 27 58 Z" fill="#f2a65a"/>
+  <ellipse cx="32" cy="77" rx="5.5" ry="3.8" fill="#fff6e8" stroke="#4a3628" stroke-width="2"/><ellipse cx="45" cy="77" rx="5.5" ry="3.8" fill="#fff6e8" stroke="#4a3628" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round"><path d="M46 52 Q56 46 61 37" stroke="#4a3628" stroke-width="8"/><path d="M46 52 Q56 46 61 37" stroke="#fff6e8" stroke-width="5"/><path d="M44 57 Q56 53 64 45" stroke="#4a3628" stroke-width="8"/><path d="M44 57 Q56 53 64 45" stroke="#fff6e8" stroke-width="5"/></g>
+  <path d="M25 24 L26 8 L36 18 Z" fill="#fff6e8" stroke="#4a3628" stroke-width="2" stroke-linejoin="round"/><path d="M51 24 L50 8 L40 18 Z" fill="#fff6e8" stroke="#4a3628" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M27 14 L28 20 L32 18 Z M49 14 L48 20 L44 18 Z" fill="#f6b3b3"/>
+  <circle cx="38" cy="31" r="15" fill="#fff6e8" stroke="#4a3628" stroke-width="2"/><path d="M29 22 Q34 17 39 21 Q35 26 30 25 Z" fill="#f2a65a"/>
+  <path d="M31 31 q3 -3 6 0 M40 31 q3 -3 6 0" stroke="#4a3628" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M36.8 34.5 h3 l-1.5 2 z" fill="#e88a8a"/><path d="M38.3 36.5 q-2 2.4 -4 1 M38.3 36.5 q2 2.4 4 1" stroke="#4a3628" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="30" cy="37" rx="2.6" ry="1.6" fill="#f6b3b3"/><ellipse cx="47" cy="37" rx="2.6" ry="1.6" fill="#f6b3b3"/>
+  <path d="M30 44 Q38 49 46 44" stroke="#2f5d45" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg></template>
+
+<template id="art-tree"><svg class="art tree" viewBox="0 0 100 130" aria-hidden="true">
+  <rect x="45" y="108" width="10" height="14" fill="#805838"/>
+  <path d="M50 10 L20 50 H34 L14 80 H30 L8 110 H92 L70 80 H86 L66 50 H80 Z" fill="#2f5d45"/>
+  <path d="M50 10 L20 50 H34 L14 80 H30 L8 110 H50 Z" fill="#28523b"/>
+  <g fill="#a8443d"><circle cx="40" cy="62" r="3"/><circle cx="62" cy="70" r="3"/><circle cx="30" cy="96" r="3"/><circle cx="72" cy="100" r="3"/></g>
+  <g fill="#ffe08a"><circle cx="44" cy="40" r="1.6"/><circle cx="56" cy="44" r="1.6"/><circle cx="34" cy="72" r="1.6"/><circle cx="50" cy="76" r="1.6"/><circle cx="66" cy="74" r="1.6"/><circle cx="24" cy="104" r="1.6"/><circle cx="50" cy="104" r="1.6"/><circle cx="78" cy="104" r="1.6"/></g>
+  <polygon points="50,0 52.4,5.6 58.6,5.9 53.9,9.6 55.6,15.6 50,12.2 44.4,15.6 46.1,9.6 41.4,5.9 47.6,5.6" fill="#e9c46a"/>
+</svg></template>
 
 <div class="wrapperLetterForm" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
   <button class="close-letter" type="button" aria-label="Đóng thư">×</button>
