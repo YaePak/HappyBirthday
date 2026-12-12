@@ -23,15 +23,23 @@
       <path d="M0 106 Q220 82 450 100 T1000 92 V140 H0Z" fill="#fffdf7"/>
     </svg>
     <div class="house-wrap" aria-hidden="true"><div class="house-art" data-art="house"></div><div class="house-cat" data-art="cat"></div></div>
-    <div class="deer-wrap" aria-hidden="true"><div class="sleigh-art" data-art="sleigh"></div><div class="deer-art" data-art="reindeer"></div></div>
+    <div class="deer-wrap" role="button" tabindex="0" aria-label="Chạm tuần lộc để rung chuông"><div class="sleigh-art" data-art="sleigh"></div><div class="deer-art" data-art="reindeer"></div><span class="bell-note" aria-hidden="true">🔔 Leng keng!</span></div>
     <div class="prints" aria-hidden="true"></div>
     <div class="scene">
       <span class="tree-glow" aria-hidden="true"></span>
       <span class="star-glow" aria-hidden="true"></span>
+      <!-- Chặng 1: Vùng chạm ngôi sao đỉnh cây & lời chúc ngẫu nhiên -->
+      <button type="button" class="star-hit" aria-label="Chạm ngôi sao để nhận lời chúc"></button>
+      <div class="star-wish" role="status" aria-live="polite" hidden></div>
       <canvas id="tree" width="800" height="700" role="img" aria-label="Cây thông xanh treo đèn vàng, quả châu đỏ và ngôi sao"></canvas>
       <div class="lights" aria-hidden="true"></div>
       <span class="spark s1" aria-hidden="true" style="--sd:0s">✦</span><span class="spark s2" aria-hidden="true" style="--sd:.45s">✦</span><span class="spark s3" aria-hidden="true" style="--sd:.9s">✦</span><span class="spark s4" aria-hidden="true" style="--sd:1.35s">✦</span>
-      <span class="tag first">Hồng Hạ</span><span class="tag second">Lùn</span><span class="tag third">Bé lười biếng</span>
+      <span class="tag first" role="button" tabindex="0">Hồng Hạ</span><span class="tag second" role="button" tabindex="0">Lùn</span><span class="tag third" role="button" tabindex="0">Bé lười biếng</span>
+      <!-- Chặng 1: Mèo thò đầu trêu khi chạm 3 tag -->
+      <div class="peek-cat" aria-live="polite" hidden>
+        <div class="peek-cat-art" data-art="cat"></div>
+        <span class="peek-bubble"></span>
+      </div>
     </div>
   </div>
   <h1 id="wish">Chúc mừng sinh nhật, <em>Hồng Hạ!</em></h1>
@@ -43,8 +51,10 @@
 <section id="story" class="postcard story" hidden aria-labelledby="story-title">
   <div class="corner a" aria-hidden="true">❧</div><div class="corner b" aria-hidden="true">❧</div>
   <h2 id="story-title" class="story-title">Chuyến giao thư đêm Noel</h2>
-  <div class="panels">
-    <figure class="panel p1">
+  <!-- Chặng 2: Truyện 6 khung, chạm để sang khung tiếp theo -->
+  <p class="story-progress" aria-live="polite">Khung <span id="storyStep">1</span> / 6 · Chạm vào khung tranh để xem tiếp</p>
+  <div class="panels is-guided">
+    <figure class="panel p1 is-active">
       <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">1</span>
       <div class="panel-art" role="img" aria-label="Chú mèo từ căn nhà gỗ chạy ra, nhón chân đặt phong bì có dấu tim lên xe trượt của tuần lộc">
         <div class="st st-house" data-art="house" style="--i:1"></div>
@@ -55,8 +65,30 @@
       </div>
       <figcaption>“Chuyến cuối nha! Còn một lá thư sinh nhật cần giao.”</figcaption>
     </figure>
-    <figure class="panel p2">
+    <!-- Chặng 2 (mới): Tuần lộc bay qua trăng -->
+    <figure class="panel p4">
       <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">2</span>
+      <div class="panel-art" role="img" aria-label="Tuần lộc kéo xe trượt bay ngang mặt trăng tròn giữa đêm đầy sao">
+        <span class="moon" aria-hidden="true"></span>
+        <div class="st st-sleigh" data-art="sleigh" style="--i:1"></div>
+        <div class="st st-deer flip" data-art="reindeer" style="--i:2"></div>
+        <div class="st st-cat" data-art="cat" style="--i:3"></div>
+      </div>
+      <figcaption>“Bay qua ánh trăng đêm đông, gió lạnh mà lòng ấm ghê!”</figcaption>
+    </figure>
+    <!-- Chặng 2 (mới): Mèo ngủ gật trên xe trượt -->
+    <figure class="panel p5">
+      <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">3</span>
+      <div class="panel-art" role="img" aria-label="Chú mèo ngủ gật trên xe trượt giữa rừng thông">
+        <div class="st st-tree" data-art="tree" style="--i:1"></div>
+        <div class="st st-sleigh" data-art="sleigh" style="--i:2"></div>
+        <div class="st st-deer flip" data-art="reindeer" style="--i:3"></div>
+        <img class="st st-mew" src="image/mewmew.gif" alt="" style="--i:4">
+      </div>
+      <figcaption>“Đi đường xa quá, mèo con ngủ gật luôn trên xe trượt rồi…”</figcaption>
+    </figure>
+    <figure class="panel p2">
+      <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">4</span>
       <div class="panel-art" role="img" aria-label="Tuần lộc dừng dưới cây thông, ngước nhìn ba bảng tên; chú mèo ló đầu khỏi xe trượt">
         <div class="st st-tree" style="--i:1"><div data-art="tree"></div><span class="mini-tag m1">Hồng Hạ</span><span class="mini-tag m2">Lùn</span><span class="mini-tag m3">Bé lười biếng</span></div>
         <div class="st st-deer look-up" data-art="reindeer" style="--i:2"></div>
@@ -65,8 +97,18 @@
       </div>
       <figcaption>“Hồng Hạ, Lùn, Bé lười biếng… Đúng nhà rồi, cả ba tên đều là của bạn ấy!”</figcaption>
     </figure>
+    <!-- Chặng 2 (mới): Mèo gõ cửa -->
+    <figure class="panel p6">
+      <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">5</span>
+      <div class="panel-art" role="img" aria-label="Chú mèo cầm phong bì đứng trước cửa ngôi nhà gỗ gõ cửa">
+        <div class="st st-house" data-art="house" style="--i:1"></div>
+        <div class="st st-cat flip" data-art="cat" style="--i:2"></div>
+        <img class="st st-env" src="image/letters.png" alt="" style="--i:3">
+      </div>
+      <figcaption>“Cốc cốc cốc! Có người nhận thư sinh nhật không ạ?”</figcaption>
+    </figure>
     <figure class="panel p3">
-      <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">3</span>
+      <span class="tape" aria-hidden="true"></span><span class="panel-no" aria-hidden="true">6</span>
       <div class="panel-art" role="img" aria-label="Chú mèo đặt phong bì cạnh chiếc bánh kem trắng, tuần lộc cúi đầu làm chiếc chuông nhỏ trên khăn rung nhẹ">
         <div class="st st-deer flip bow" data-art="reindeer" style="--i:1"></div>
         <div class="st st-cake" style="--i:2"><canvas id="cakeMini" width="480" height="420" aria-hidden="true"></canvas><span class="flame f1" aria-hidden="true"></span><span class="flame f2" aria-hidden="true"></span><span class="flame f3" aria-hidden="true"></span></div>
@@ -78,16 +120,49 @@
   </div>
   <div class="story-nav">
     <button id="storyBack" type="button">← Về cây thông</button>
-    <button id="toCake" type="button">Đến chỗ bánh kem →</button>
+    <button id="storyPrev" type="button" hidden>← Khung trước</button>
+    <button id="storyNext" type="button">Khung tiếp →</button>
+    <button id="toGame" type="button" hidden>Chơi hứng sao ước →</button>
+    <button id="toCake" type="button" class="skip-btn">Bỏ qua →</button>
+  </div>
+</section>
+
+<!-- Chặng 3 (mới): Mini game Hứng sao ước -->
+<section id="game" class="postcard game" hidden aria-labelledby="game-title">
+  <div class="corner a" aria-hidden="true">❧</div><div class="corner b" aria-hidden="true">❧</div>
+  <div class="game-bar">
+    <button id="gameBack" type="button">← Về trang truyện</button>
+    <button id="gameSkip" type="button" class="skip-btn">Bỏ qua →</button>
+  </div>
+  <h2 id="game-title" class="story-title">Hứng sao ước đêm Noel</h2>
+  <p class="game-desc">Kéo mèo con hứng sao rơi nhé! Cứ 5 sao sẽ mở 1 lời chúc nhỏ ✨</p>
+  <div class="game-hud">
+    <span>⭐ Đã hứng: <strong id="starScore">0</strong></span>
+    <span>⏳ Còn lại: <strong id="gameTime">30</strong>s</span>
+  </div>
+  <div class="game-wish" id="gameWish" role="status" aria-live="polite" hidden></div>
+  <div class="game-stage" id="gameStage">
+    <canvas id="starCanvas" width="720" height="440" aria-label="Khu vực chơi hứng sao ước"></canvas>
+    <div class="game-done" id="gameDone" hidden>
+      <p id="gameSummary"></p>
+      <button id="gameToCake" type="button">Đến chỗ bánh kem →</button>
+    </div>
   </div>
 </section>
 
 <section id="inside" class="postcard party" hidden aria-labelledby="party-title">
   <div class="party-bar">
     <button id="back" type="button">← Về trang truyện</button>
+    <button id="skipCandles" type="button" class="skip-btn">Bỏ qua →</button>
   </div>
   <h2 id="party-title" class="party-title">Chúc mừng sinh nhật, <em>Hồng Hạ!</em></h2>
+  <!-- Chặng 4: Thổi nến bằng micro hoặc chạm vào nến -->
+  <div class="candle-controls" id="candleControls">
+    <button id="micBtn" type="button">🎤 Bật micro để thổi nến</button>
+    <p class="candle-status" id="candleStatus">Thổi vào micro hoặc chạm vào 3 ngọn nến trên bánh nhé! 🕯️</p>
+  </div>
   <div class="stage">
+    <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
     <div class="float-photos" aria-hidden="true">
       <img class="fp fp1" src="image/1796987700585_135959881899415334_1565015085349918845_f343c5bee0f59636a40bdc771376f06e.jpg" alt="">
       <img class="fp fp2" src="image/1796987801491_135959881899415334_1565015085349918845_0672b8932fffb18c2b762c0304ae8f32.jpg" alt="">
@@ -96,7 +171,7 @@
     <img class="balloon" src="image/giftbox.png" alt="" aria-hidden="true">
     <div class="cake-wrap">
       <canvas id="cake" width="480" height="420" role="img" aria-label="Bánh sinh nhật hai tầng phủ kem trắng, có dâu đỏ, lá xanh và ba ngọn nến nhỏ"></canvas>
-      <span class="flame f1" aria-hidden="true"></span><span class="flame f2" aria-hidden="true"></span><span class="flame f3" aria-hidden="true"></span>
+      <span class="flame f1" role="button" tabindex="0" aria-label="Thổi ngọn nến 1"></span><span class="flame f2" role="button" tabindex="0" aria-label="Thổi ngọn nến 2"></span><span class="flame f3" role="button" tabindex="0" aria-label="Thổi ngọn nến 3"></span>
       <button id="envelope" class="envelope" type="button" aria-label="Mở bức thư" aria-haspopup="dialog"><img src="image/letters.png" alt=""></button>
       <img class="pointer" src="image/cursor.png" alt="" aria-hidden="true">
       <img class="sleepy-cat" src="image/mewmew.gif" alt="" aria-hidden="true">

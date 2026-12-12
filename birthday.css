@@ -230,4 +230,77 @@ img.st{height:auto}
 .paw{position:absolute;left:5%;bottom:0;width:clamp(44px,7vw,74px);transform:translateY(60%);animation:peek 4s ease-in-out infinite;pointer-events:none}
 @keyframes peek{0%,55%,100%{transform:translateY(60%)}70%,85%{transform:translateY(12%)}}
 @media(max-width:600px){.balloon{left:3%;top:2%}.fp3{left:auto;right:20%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.float-photos,.snow{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.float-photos,.snow,.fx-canvas{display:none}}
+
+/* ===== CHẶNG 1: Easter egg trên cây thông ===== */
+.star-hit{position:absolute;left:50%;top:7.8%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:transparent;border-radius:50%;z-index:4;cursor:pointer;padding:0;touch-action:manipulation}
+.star-wish{position:absolute;left:50%;top:17%;transform:translateX(-50%);z-index:6;width:max-content;max-width:min(90%,340px);padding:8px 14px;background:#fffdf5;color:#204b38;border:1.5px solid #c6a775;border-radius:12px;box-shadow:0 6px 16px #6b4a2033;font:600 clamp(14px,3.6cqw,18px)/1.35 'Dancing Script','Times New Roman',serif;animation:fadeUp .35s ease both}
+.tag{cursor:pointer;user-select:none;touch-action:manipulation}
+.tag.is-shaking{animation:tagShake .48s ease-in-out!important}
+@keyframes tagShake{0%,100%{transform:translate(-50%,-50%) rotate(var(--angle))}25%{transform:translate(-50%,-50%) rotate(calc(var(--angle) - 10deg)) scale(1.06)}50%{transform:translate(-50%,-50%) rotate(calc(var(--angle) + 10deg)) scale(1.06)}75%{transform:translate(-50%,-50%) rotate(calc(var(--angle) - 6deg))}}
+.peek-cat{position:absolute;right:-3%;bottom:16%;width:clamp(58px,18cqw,92px);z-index:6;pointer-events:none;animation:catPeek .35s cubic-bezier(.3,1.4,.5,1) both}
+.peek-cat-art{transform:scaleX(-1);filter:drop-shadow(0 3px 4px #6b4a2033)}
+.peek-bubble{position:absolute;right:88%;top:-14px;width:max-content;max-width:170px;padding:6px 10px;background:#fffdf5;color:#8f3431;border:1.5px solid #c6a775;border-radius:10px;font:600 clamp(13px,3.2cqw,16px)/1.25 'Dancing Script','Times New Roman',serif;box-shadow:0 4px 10px #6b4a2026}
+@keyframes catPeek{from{opacity:0;transform:translateX(24px) rotate(8deg)}to{opacity:1;transform:none}}
+.deer-wrap{cursor:pointer;touch-action:manipulation}
+.bell-note{position:absolute;left:12%;top:-12px;padding:3px 9px;background:#fffdf5;color:#993736;border:1px solid #c6a775;border-radius:999px;font:700 13px/1.2 "Times New Roman",serif;opacity:0;pointer-events:none;box-shadow:0 3px 8px #6b4a2026}
+.deer-wrap.is-ringing .bell{animation:ring .75s ease-in-out 2}
+.deer-wrap.is-ringing .head{animation:earTwitch .6s ease-in-out}
+.deer-wrap.is-ringing .bell-note{animation:bellFloat 1.1s ease-out forwards}
+@keyframes bellFloat{0%{opacity:0;transform:translateY(8px)}20%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-18px)}}
+
+/* ===== CHẶNG 2: Truyện 6 khung, chạm để sang khung tiếp ===== */
+.story-progress{margin:10px 0 0;font-size:15px;color:#5a4632}
+.panels.is-guided{display:flex;justify-content:center;max-width:520px;margin:18px auto 0}
+.panels.is-guided .panel{display:none;cursor:pointer;touch-action:manipulation}
+.panels.is-guided .panel.is-active{display:block;animation:stickOn .45s cubic-bezier(.3,1.4,.5,1) both}
+.panels.is-guided .panel figcaption{animation:none;min-height:2.7em}
+.p4{--rot:1.1deg}.p5{--rot:-1.2deg}.p6{--rot:.8deg}
+.p4 .panel-art{background:radial-gradient(circle at 76% 24%,#fff8d8 0 13%,#f9e9b6 14%,transparent 16%),radial-gradient(circle at 20% 22%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 42% 14%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 58% 30%,#fff 0 1.2px,transparent 2px),linear-gradient(#1f3e31 0 78%,#2c5241 78%)}
+.p4 .st-sleigh{left:14%;bottom:30%;width:34%;--rot:-6deg}
+.p4 .st-deer{left:48%;bottom:32%;width:34%;--rot:-8deg}
+.p4 .st-cat{left:22%;bottom:44%;width:13%;--rot:-6deg}
+.p5 .panel-art{background:linear-gradient(#264839 0 70%,#fffdf7 70%)}
+.p5 .st-tree{left:4%;bottom:18%;width:34%}
+.p5 .st-sleigh{left:33%;bottom:14%;width:34%}
+.p5 .st-deer{right:2%;bottom:13%;width:33%}
+.p5 .st-mew{left:38%;bottom:27%;width:22%;mix-blend-mode:multiply;z-index:2}
+.p6 .panel-art{background:linear-gradient(#f4e3c1 0 72%,#fffdf7 72%)}
+.p6 .st-house{left:14%;bottom:14%;width:46%}
+.p6 .st-cat{left:58%;bottom:12%;width:18%}
+.p6 .st-env{left:50%;bottom:24%;width:14%;--rot:-12deg}
+.skip-btn{background:#fffaf0;border:2px solid #c6a775;color:#7a3530;border-radius:8px;padding:9px 18px;font-size:16px}
+.skip-btn:hover{background:#f7ebd0}
+#storyPrev,#storyNext,#toGame{padding:10px 20px;border-radius:8px;font-size:17px}
+#storyPrev{background:#fffaf0;border:2px solid #c6a775;color:#315641}
+#storyNext,#toGame{background:#204b38;color:#fff2d8;border:3px double #d5bd86;box-shadow:0 3px 0 #173629}
+#storyNext:hover,#toGame:hover{background:#316248}
+
+/* ===== CHẶNG 3: Mini game Hứng sao ước ===== */
+.game-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#gameBack{background:transparent;border:0;color:#315641;padding:10px}
+.game-desc{margin:10px 0 8px;font-size:16px;color:#5a4632}
+.game-hud{display:flex;justify-content:center;gap:24px;margin:0 auto 10px;font-size:18px;color:#204b38}
+.game-wish{max-width:540px;margin:0 auto 12px;padding:8px 16px;background:#fffdf5;border:1.5px solid #c6a775;border-radius:12px;color:#8f3431;font:600 19px/1.3 'Dancing Script','Times New Roman',serif;box-shadow:0 4px 12px #6b4a2026}
+.game-stage{position:relative;max-width:720px;margin:0 auto}
+#starCanvas{display:block;width:100%;height:auto;border-radius:14px;border:2px solid #c6a775;background:linear-gradient(180deg,#1b382c 0%,#264d3c 78%,#f4ead4 78%,#fffdf7 100%);box-shadow:0 8px 20px #6b4a2026;touch-action:none;cursor:grab}
+#starCanvas:active{cursor:grabbing}
+.game-done{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:20px;background:rgba(255,248,223,.93);border-radius:14px;border:2px solid #c6a775}
+.game-done[hidden]{display:none}
+.game-done p{margin:0;font:600 clamp(20px,3vw,26px)/1.35 'Dancing Script','Times New Roman',serif;color:#204b38;max-width:440px}
+#gameToCake{padding:11px 28px;background:#204b38;color:#fff2d8;border:3px double #d5bd86;border-radius:8px;box-shadow:0 3px 0 #173629;font-size:18px}
+#gameToCake:hover{background:#316248}
+
+/* ===== CHẶNG 4: Thổi nến & Pháo hoa/Confetti ===== */
+.candle-controls{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px auto 4px;position:relative;z-index:4}
+.candle-controls[hidden]{display:none}
+#micBtn{padding:8px 20px;background:#973d39;color:#fff4d8;border:2px solid #d5bd86;border-radius:999px;font-size:16px;box-shadow:0 3px 0 #6b2724}
+#micBtn:hover{background:#ad4843}
+#micBtn[aria-pressed="true"]{background:#204b38;box-shadow:0 3px 0 #173629}
+.candle-status{margin:0;font-size:15px;color:#5a4632}
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.cake-wrap .flame{cursor:pointer;touch-action:manipulation;transition:opacity .35s,transform .35s}
+.cake-wrap .flame::after{content:"";position:absolute;inset:-14px}
+.cake-wrap .flame.is-out{opacity:0;transform:translate(-50%,-50%) scale(.2);pointer-events:none;animation:none}
+.smoke-puff{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,rgba(235,230,220,.88) 0,rgba(235,230,220,0) 70%);transform:translate(-50%,-50%);pointer-events:none;z-index:3;animation:smokeRise 1.2s ease-out forwards}
+@keyframes smokeRise{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-40%,-180%) scale(2.1)}}
