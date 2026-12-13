@@ -3,7 +3,7 @@ const contentTxt="Chúc mừng sinh nhật LÙN.\n🌸 Chúc tuổi mới của 
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = s => document.querySelector(s);
-const greeting=$('#greeting'), story=$('#story'), game=$('#game'), inside=$('#inside'), openBtn=$('#open'), storyBackBtn=$('#storyBack'), toCakeBtn=$('#toCake'), backBtn=$('#back'), envelope=$('#envelope');
+const greeting=$('#greeting'), story=$('#story'), game=$('#game'), inside=$('#inside'), openBtn=$('#open'), storyBackBtn=$('#storyBack'), backBtn=$('#back'), envelope=$('#envelope');
 const letterForm=$('.wrapperLetterForm'), closeBtn=letterForm.querySelector('.close-letter');
 const h2El=letterForm.querySelector('.textLetter h2'), pEl=letterForm.querySelector('.contentLetter');
 const audio=$('#bgMusic'), musicBtn=$('#music');
@@ -38,7 +38,7 @@ document.addEventListener('keydown',e=>{ if(!isLetterOpen()) return; if(e.key===
 // party sequence (Chặng 4: thổi nến xong thư mới bay lên)
 let micStream=null, micCtx=null, micRaf=0, fxRaf=0, candlesDone=false;
 const flames=Array.from(inside.querySelectorAll('.cake-wrap .flame'));
-const candleControls=$('#candleControls'), micBtn=$('#micBtn'), candleStatus=$('#candleStatus'), skipCandlesBtn=$('#skipCandles'), fxCanvas=$('#fxCanvas');
+const candleControls=$('#candleControls'), micBtn=$('#micBtn'), candleStatus=$('#candleStatus'), fxCanvas=$('#fxCanvas');
 
 function stopMic(){
   cancelAnimationFrame(micRaf); micRaf=0;
@@ -86,7 +86,6 @@ async function goTo(to,focusEl){
 }
 openBtn.addEventListener('click',()=>goTo(story,$('#storyNext')));
 storyBackBtn.addEventListener('click',()=>goTo(greeting,openBtn));
-toCakeBtn.addEventListener('click',()=>goTo(inside,backBtn));
 backBtn.addEventListener('click',()=>goTo(story,$('#storyNext')));
 motion.addEventListener('change',()=>{ if(current===inside&&candlesDone){ inside.classList.add('is-live','is-ready'); envelope.classList.add('flown'); } if(isLetterOpen()) funcTimeoutLetter(); });
 
@@ -368,7 +367,7 @@ function showStoryPanel(idx){
   storyIdx=Math.max(0,Math.min(storyPanels.length-1,idx));
   storyPanels.forEach((p,i)=>p.classList.toggle('is-active',i===storyIdx));
   if(storyStepEl) storyStepEl.textContent=String(storyIdx+1);
-  if(storyPrevBtn) storyPrevBtn.hidden=storyIdx===0;
+  if(storyPrevBtn) storyPrevBtn.disabled=storyIdx===0;
   const isLast=storyIdx===storyPanels.length-1;
   if(storyNextBtn) storyNextBtn.hidden=isLast;
   if(toGameBtn) toGameBtn.hidden=!isLast;
@@ -395,10 +394,10 @@ if(storyNextBtn) storyNextBtn.addEventListener('click',()=>{
   if(storyTyping){ finishStoryCaption(); return; }
   showStoryPanel(storyIdx+1);
 });
-if(toGameBtn) toGameBtn.addEventListener('click',()=>goTo(game,$('#gameSkip')));
+if(toGameBtn) toGameBtn.addEventListener('click',()=>goTo(game,$('#gameBack')));
 
 // ===== CHẶNG 3: Mini game "Hứng sao ước" =====
-const gameBackBtn=$('#gameBack'), gameSkipBtn=$('#gameSkip'), gameToCakeBtn=$('#gameToCake');
+const gameBackBtn=$('#gameBack'), gameToCakeBtn=$('#gameToCake');
 const starCanvas=$('#starCanvas'), starScoreEl=$('#starScore'), gameTimeEl=$('#gameTime');
 const gameWishEl=$('#gameWish'), gameDoneEl=$('#gameDone'), gameSummaryEl=$('#gameSummary');
 const gameWishes=[
@@ -551,7 +550,6 @@ document.addEventListener('keyup',e=>{
   if(e.key==='ArrowRight') gameState.keys.right=false;
 });
 if(gameBackBtn) gameBackBtn.addEventListener('click',()=>goTo(story,$('#storyNext')));
-if(gameSkipBtn) gameSkipBtn.addEventListener('click',()=>goTo(inside,backBtn));
 if(gameToCakeBtn) gameToCakeBtn.addEventListener('click',()=>goTo(inside,backBtn));
 
 // ===== CHẶNG 4: Thổi nến (micro + chạm) & Pháo hoa/Confetti =====
@@ -624,12 +622,6 @@ flames.forEach(f=>{
   f.addEventListener('click',()=>extinguishCandle(f));
   f.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); extinguishCandle(f); } });
 });
-if(skipCandlesBtn){
-  skipCandlesBtn.addEventListener('click',()=>{
-    flames.forEach(f=>{ if(!f.classList.contains('is-out')){ f.classList.add('is-out'); spawnSmoke(f); } });
-    celebrateAndFlyLetter();
-  });
-}
 if(micBtn){
   micBtn.addEventListener('click',async()=>{
     if(micStream){ stopMic(); return; }
