@@ -251,8 +251,12 @@ img.st{height:auto}
 /* ===== CHẶNG 2: Truyện 6 khung, chạm để sang khung tiếp ===== */
 .story-progress{margin:10px 0 0;font-size:15px;color:#5a4632}
 .panels.is-guided{display:flex;justify-content:center;max-width:520px;margin:18px auto 0}
-.panels.is-guided .panel{display:none;cursor:pointer;touch-action:manipulation}
-.panels.is-guided .panel.is-active{display:block;animation:stickOn .45s cubic-bezier(.3,1.4,.5,1) both}
+.panels.is-guided .panel{display:none;cursor:pointer;touch-action:manipulation;--pd:0s}
+.panels.is-guided .panel.is-active{display:block;animation:stickOn .32s cubic-bezier(.3,1.4,.5,1) both}
+.panels.is-guided .st{animation:stickOn .35s cubic-bezier(.3,1.5,.5,1) calc(.08s + var(--i,0) * .07s) both}
+.panels.is-guided .look-up .head,.panels.is-guided .bow .head{animation-delay:.45s}
+.panels.is-guided .bow .bell{animation-delay:.8s}
+.panels.is-guided .p1 .st-cat .art{animation-delay:.55s}
 .panels.is-guided .panel figcaption{animation:none;min-height:2.7em}
 .p4{--rot:1.1deg}.p5{--rot:-1.2deg}.p6{--rot:.8deg}
 .p4 .panel-art{background:radial-gradient(circle at 76% 24%,#fff8d8 0 13%,#f9e9b6 14%,transparent 16%),radial-gradient(circle at 20% 22%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 42% 14%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 58% 30%,#fff 0 1.2px,transparent 2px),linear-gradient(#1f3e31 0 78%,#2c5241 78%)}

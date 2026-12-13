@@ -1,5 +1,6 @@
-const titleTxt = "Gửi lùn. Nhỏ bạn gần thân của tôi!";
-const contentTxt="Chúc mừng sinh nhật LÙN.\n🌸 Chúc tuổi mới của Lùn có thật nhiều ngày vui, nhiều món ngon và thêm vài điều bất ngờ dễ thương. Bé lười biếng nhớ dành hôm nay để ăn bánh, chụp vài tấm ảnh xinh và tận hưởng ngày của mình nha! 🎂💛 💐\nHehe boy kỹ thuật 💗";
+const CFG = window.BIRTHDAY_CONFIG || {};
+const titleTxt = CFG.LETTER_TITLE ?? "Gửi lùn. Nhỏ bạn gần thân của tôi!";
+const contentTxt = CFG.LETTER_CONTENT ?? "Chúc mừng sinh nhật LÙN.\n🌸 Chúc tuổi mới của Lùn có thật nhiều ngày vui, nhiều món ngon và thêm vài điều bất ngờ dễ thương. Bé lười biếng nhớ dành hôm nay để ăn bánh, chụp vài tấm ảnh xinh và tận hưởng ngày của mình nha! 🎂💛 💐\nHehe boy kỹ thuật 💗";
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = s => document.querySelector(s);
@@ -8,6 +9,56 @@ const letterForm=$('.wrapperLetterForm'), closeBtn=letterForm.querySelector('.cl
 const h2El=letterForm.querySelector('.textLetter h2'), pEl=letterForm.querySelector('.contentLetter');
 const audio=$('#bgMusic'), musicBtn=$('#music');
 let switching=false, typingTimer=null, partyTimers=[], musicMuted=false, current=greeting;
+
+// Áp dụng cấu hình từ config.js lên HTML
+(function applyConfig(){
+  if(CFG.PAGE_TITLE) document.title=CFG.PAGE_TITLE;
+  const setHeading=el=>{
+    if(!el||(!CFG.MAIN_TITLE_PREFIX&&!CFG.MAIN_TITLE_NAME)) return;
+    el.textContent='';
+    el.append(document.createTextNode(CFG.MAIN_TITLE_PREFIX??'Chúc mừng sinh nhật, '));
+    const em=document.createElement('em'); em.textContent=CFG.MAIN_TITLE_NAME??'Hồng Hạ!';
+    el.append(em);
+  };
+  setHeading($('#wish'));
+  setHeading($('#party-title'));
+
+  if(Array.isArray(CFG.TREE_TAGS)){
+    [['first','m1'],['second','m2'],['third','m3']].forEach(([cls,miniCls],i)=>{
+      const val=CFG.TREE_TAGS[i];
+      if(!val) return;
+      const el=$(`.scene .tag.${cls}`); if(el) el.textContent=val;
+      const mini=$(`.st-tree .mini-tag.${miniCls}`); if(mini) mini.textContent=val;
+    });
+  }
+
+  const imgs=[CFG.IMAGE_1,CFG.IMAGE_2,CFG.IMAGE_3];
+  const fpEls=document.querySelectorAll('.float-photos img');
+  const gridEls=document.querySelectorAll('.photo-grid .photo img');
+  imgs.forEach((src,i)=>{
+    if(!src) return;
+    if(fpEls[i]) fpEls[i].src=src;
+    if(gridEls[i]) gridEls[i].src=src;
+  });
+
+  if(CFG.MUSIC_FILE&&audio){
+    const srcEl=audio.querySelector('source');
+    if(srcEl&&srcEl.getAttribute('src')!==CFG.MUSIC_FILE){
+      srcEl.src=CFG.MUSIC_FILE;
+      audio.load();
+    }
+  }
+
+  if(Array.isArray(CFG.STORY_CAPTIONS)){
+    document.querySelectorAll('#story .panels .panel figcaption').forEach((fc,i)=>{
+      if(CFG.STORY_CAPTIONS[i]!=null) fc.textContent=CFG.STORY_CAPTIONS[i];
+    });
+  }
+
+  if(typeof CFG.GAME_DURATION==='number'){
+    const gt=$('#gameTime'); if(gt) gt.textContent=String(CFG.GAME_DURATION);
+  }
+})();
 
 // music
 function setMusicUI(on){musicBtn.setAttribute('aria-pressed',String(on));musicBtn.textContent=on?'♪ Nhạc: bật':'♪ Bật nhạc';}
@@ -282,7 +333,7 @@ function playTone(freqs,dur=0.25,vol=0.08){
 }
 
 // ===== CHẶNG 1: Easter egg trên cây thông =====
-const starWishes=[
+const starWishes = Array.isArray(CFG.STAR_WISHES) && CFG.STAR_WISHES.length ? CFG.STAR_WISHES : [
   'Chúc Hồng Hạ tuổi mới luôn rạng rỡ như ngôi sao trên đỉnh cây thông! 🌟',
   'Chúc Lùn một ngày sinh nhật thật ấm áp, ăn thật ngon và cười thật tươi! 🎂',
   'Mong mọi điều ước nhỏ xinh của Bé lười biếng đều sớm thành hiện thực ✨',
@@ -307,7 +358,7 @@ if(starHit&&starWish){
   });
 }
 
-const tagReplies={
+const tagReplies = CFG.TAG_REPLIES || {
   first:'Hồng Hạ ơi, có người nhớ bạn lắm đó! 💌',
   second:'Lùn kìa! Nhỏ mà có võ nha 🐾',
   third:'Bé lười biếng hôm nay được phép ngủ nướng cả ngày~ 😴'
@@ -400,7 +451,7 @@ if(toGameBtn) toGameBtn.addEventListener('click',()=>goTo(game,$('#gameBack')));
 const gameBackBtn=$('#gameBack'), gameToCakeBtn=$('#gameToCake');
 const starCanvas=$('#starCanvas'), starScoreEl=$('#starScore'), gameTimeEl=$('#gameTime');
 const gameWishEl=$('#gameWish'), gameDoneEl=$('#gameDone'), gameSummaryEl=$('#gameSummary');
-const gameWishes=[
+const gameWishes = Array.isArray(CFG.GAME_WISHES) && CFG.GAME_WISHES.length ? CFG.GAME_WISHES : [
   '✨ 5 sao: Chúc Hồng Hạ luôn vui vẻ và gặp thật nhiều điều dễ thương!',
   '🌟 10 sao: Chúc Lùn tuổi mới ăn ngon ngủ kỹ, lúc nào cũng tràn đầy năng lượng!',
   '💫 15 sao: Chúc Bé lười biếng luôn được cưng chiều và bình an mỗi ngày!',
@@ -448,9 +499,10 @@ function startGame(){
   stopGame();
   if(!starCanvas) return;
   const ctx=starCanvas.getContext('2d');
-  gameState={catX:360,score:0,time:30,stars:[],sparkles:[],lastSpawn:0,lastTs:0,ended:false,keys:{left:false,right:false}};
+  const gameDuration = typeof CFG.GAME_DURATION === 'number' ? CFG.GAME_DURATION : 15;
+  gameState={catX:360,score:0,time:gameDuration,stars:[],sparkles:[],lastSpawn:0,lastTs:0,ended:false,keys:{left:false,right:false}};
   if(starScoreEl) starScoreEl.textContent='0';
-  if(gameTimeEl) gameTimeEl.textContent='30';
+  if(gameTimeEl) gameTimeEl.textContent=String(gameDuration);
   if(gameWishEl) gameWishEl.hidden=true;
   if(gameDoneEl) gameDoneEl.hidden=true;
 
