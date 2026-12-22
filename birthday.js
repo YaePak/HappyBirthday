@@ -1,6 +1,6 @@
 const CFG = window.BIRTHDAY_CONFIG || {};
 const titleTxt = CFG.LETTER_TITLE ?? "Gửi lùn. Nhỏ bạn gần thân của tôi!";
-const contentTxt = CFG.LETTER_CONTENT ?? "Chúc mừng sinh nhật LÙN.\n🌸 Chúc tuổi mới của Lùn có thật nhiều ngày vui, nhiều món ngon và thêm vài điều bất ngờ dễ thương. Bé lười biếng nhớ dành hôm nay để ăn bánh, chụp vài tấm ảnh xinh và tận hưởng ngày của mình nha! 🎂💛 💐\nHehe boy kỹ thuật 💗";
+const contentTxt = CFG.LETTER_CONTENT ?? "Hôm nay ngày 23/12/2026.\n🌸 Chúc tuổi mới của Lùn có thật nhiều ngày vui, nhiều món ngon và thêm vài điều bất ngờ dễ thương. Bé lười biếng nhớ dành hôm nay để ăn bánh, chụp vài tấm ảnh xinh và tận hưởng ngày của mình nha! 🎂💛 💐\nHehe boy kỹ thuật 💗";
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = s => document.querySelector(s);
