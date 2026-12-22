@@ -134,6 +134,7 @@
   <div class="corner a" aria-hidden="true">❧</div><div class="corner b" aria-hidden="true">❧</div>
   <div class="game-bar">
     <button id="gameBack" type="button">← Về trang truyện</button>
+    <button id="gameSkip" type="button">Bỏ qua →</button>
   </div>
   <h2 id="game-title" class="story-title">Hứng sao ước đêm Noel</h2>
   <p class="game-desc">Kéo mèo con hứng sao rơi nhé! Cứ 5 sao sẽ mở 1 lời chúc nhỏ ✨</p>
@@ -154,6 +155,7 @@
 <section id="inside" class="postcard party" hidden aria-labelledby="party-title">
   <div class="party-bar">
     <button id="back" type="button">← Về trang truyện</button>
+    <button id="toGiftTop" type="button" data-go-gift>🎁 Mở túi mù →</button>
   </div>
   <h2 id="party-title" class="party-title">Chúc mừng sinh nhật, <em>Hồng Hạ!</em></h2>
   <!-- Chặng 4: Thổi nến bằng micro hoặc chạm vào nến -->
@@ -177,6 +179,9 @@
       <img class="sleepy-cat" src="image/mewmew.gif" alt="" aria-hidden="true">
     </div>
     <p class="hint">💌 Nhấn vào bức thư để mở</p>
+    <div class="stage-gift-cta">
+      <button id="toGiftStage" type="button" data-go-gift>🎁 Mở túi mù quà tặng →</button>
+    </div>
   </div>
   <section class="memories" aria-labelledby="memories-title">
     <h3 id="memories-title">Góc kỷ niệm</h3>
@@ -185,8 +190,53 @@
       <figure class="photo"><img src="image/1796987801491_135959881899415334_1565015085349918845_0672b8932fffb18c2b762c0304ae8f32.jpg" alt="Ảnh kỷ niệm 2" width="1080" height="1934" decoding="async"></figure>
       <figure class="photo"><img src="image/1796987814422_135959881899415334_1565015085349918845_47749def08ef19e3d443540fdd8313d6.jpg" alt="Ảnh kỷ niệm 3" width="1080" height="1870" decoding="async"></figure>
     </div>
+    <div class="gift-cta">
+      <button id="toGift" type="button" data-go-gift>🎁 Mở túi mù quà tặng →</button>
+    </div>
   </section>
   <img class="paw" src="image/handsCat.png" alt="" aria-hidden="true">
+</section>
+
+<!-- Chặng 5 (cuối): Túi mù quà tặng -->
+<section id="gift" class="postcard gift" hidden aria-labelledby="gift-title">
+  <div class="corner a" aria-hidden="true">❧</div><div class="corner b" aria-hidden="true">❧</div>
+  <canvas id="giftFxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="gift-bar">
+    <button id="giftBack" type="button">← Về bánh kem</button>
+  </div>
+  <h2 id="gift-title" class="story-title">Túi mù sinh nhật</h2>
+  <p class="gift-desc">Mở lần lượt cả <strong>2 túi mù</strong> xem có gì bất ngờ, rồi chọn phần quà bạn thích nhất nhé ✨</p>
+  <div class="gift-bags" id="giftBags">
+    <button type="button" class="blind-bag" data-bag="0" aria-label="Mở túi mù số 1">
+      <span class="bag-burst" aria-hidden="true"></span>
+      <span class="bag-ribbon" aria-hidden="true">🎀</span>
+      <span class="bag-icon" aria-hidden="true">🎁</span>
+      <span class="bag-label">Túi mù #1</span>
+      <span class="bag-sub">Chạm để xé túi ✨</span>
+      <span class="bag-prize" hidden>
+        <span class="prize-icon" aria-hidden="true"></span>
+        <strong class="prize-title"></strong>
+        <small class="prize-desc"></small>
+        <span class="prize-pick">💖 Chọn kèo này</span>
+      </span>
+    </button>
+    <button type="button" class="blind-bag" data-bag="1" aria-label="Mở túi mù số 2">
+      <span class="bag-burst" aria-hidden="true"></span>
+      <span class="bag-ribbon" aria-hidden="true">🎀</span>
+      <span class="bag-icon" aria-hidden="true">🎁</span>
+      <span class="bag-label">Túi mù #2</span>
+      <span class="bag-sub">Chạm để xé túi ✨</span>
+      <span class="bag-prize" hidden>
+        <span class="prize-icon" aria-hidden="true"></span>
+        <strong class="prize-title"></strong>
+        <small class="prize-desc"></small>
+        <span class="prize-pick">💖 Chọn kèo này</span>
+      </span>
+    </button>
+  </div>
+  <div class="gift-result" id="giftResult" role="status" aria-live="polite" hidden></div>
+  <div class="finish" aria-hidden="true">✦</div>
+  <aside class="gift-note" id="giftNote">📌 Hẹn Tết về trả kèo sau nha!</aside>
 </section>
 </main>
 

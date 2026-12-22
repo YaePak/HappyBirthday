@@ -4,7 +4,7 @@ const contentTxt = CFG.LETTER_CONTENT ?? "Chúc mừng sinh nhật LÙN.\n🌸 C
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = s => document.querySelector(s);
-const greeting=$('#greeting'), story=$('#story'), game=$('#game'), inside=$('#inside'), openBtn=$('#open'), storyBackBtn=$('#storyBack'), backBtn=$('#back'), envelope=$('#envelope');
+const greeting=$('#greeting'), story=$('#story'), game=$('#game'), inside=$('#inside'), gift=$('#gift'), openBtn=$('#open'), storyBackBtn=$('#storyBack'), backBtn=$('#back'), envelope=$('#envelope');
 const letterForm=$('.wrapperLetterForm'), closeBtn=letterForm.querySelector('.close-letter');
 const h2El=letterForm.querySelector('.textLetter h2'), pEl=letterForm.querySelector('.contentLetter');
 const audio=$('#bgMusic'), musicBtn=$('#music');
@@ -125,11 +125,13 @@ async function goTo(to,focusEl){
     if(from===inside) clearParty();
     if(from===story) stopStoryTyping();
     if(from===game) stopGame();
+    if(from===gift) stopGiftFx();
     from.hidden=true; to.hidden=false; current=to; window.scrollTo(0,0);
     if(from===greeting) greeting.classList.remove('intro');
     if(to===story) initStory();
     if(to===game) startGame();
-    if(to===inside) resetParty();
+    if(to===inside && !candlesDone) resetParty();
+    if(to===gift) initGift();
     if(focusEl) focusEl.focus({preventScroll:true});
     if(!motion.matches) await to.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease'}).finished;
     if(to===inside) startParty();
@@ -448,7 +450,7 @@ if(storyNextBtn) storyNextBtn.addEventListener('click',()=>{
 if(toGameBtn) toGameBtn.addEventListener('click',()=>goTo(game,$('#gameBack')));
 
 // ===== CHẶNG 3: Mini game "Hứng sao ước" =====
-const gameBackBtn=$('#gameBack'), gameToCakeBtn=$('#gameToCake');
+const gameBackBtn=$('#gameBack'), gameSkipBtn=$('#gameSkip'), gameToCakeBtn=$('#gameToCake');
 const starCanvas=$('#starCanvas'), starScoreEl=$('#starScore'), gameTimeEl=$('#gameTime');
 const gameWishEl=$('#gameWish'), gameDoneEl=$('#gameDone'), gameSummaryEl=$('#gameSummary');
 const gameWishes = Array.isArray(CFG.GAME_WISHES) && CFG.GAME_WISHES.length ? CFG.GAME_WISHES : [
@@ -602,6 +604,7 @@ document.addEventListener('keyup',e=>{
   if(e.key==='ArrowRight') gameState.keys.right=false;
 });
 if(gameBackBtn) gameBackBtn.addEventListener('click',()=>goTo(story,$('#storyNext')));
+if(gameSkipBtn) gameSkipBtn.addEventListener('click',()=>goTo(inside,backBtn));
 if(gameToCakeBtn) gameToCakeBtn.addEventListener('click',()=>goTo(inside,backBtn));
 
 // ===== CHẶNG 4: Thổi nến (micro + chạm) & Pháo hoa/Confetti =====
@@ -713,3 +716,124 @@ if(micBtn){
     }
   });
 }
+
+// ===== CHẶNG 5 (cuối): Túi mù quà tặng =====
+const toGiftBtn=$('#toGift'), giftBackBtn=$('#giftBack'), giftResultEl=$('#giftResult'), giftNoteEl=$('#giftNote'), giftFxCanvas=$('#giftFxCanvas');
+const giftBagEls=gift?Array.from(gift.querySelectorAll('.blind-bag')):[];
+const defaultPrizes=[
+  {icon:'🎬',title:'Đi coi phim',desc:'Bao vé xem phim tự chọn + bắp nước luôn nha!'},
+  {icon:'🍽️',title:'Bao 1 bữa ăn & cafe',desc:'Dẫn đi ăn ngon rồi ghé cafe tám chuyện thả ga!'}
+];
+const giftPrizes=(Array.isArray(CFG.GIFT_PRIZES)&&CFG.GIFT_PRIZES.length>=2)?CFG.GIFT_PRIZES:defaultPrizes;
+if(giftNoteEl&&CFG.GIFT_NOTE) giftNoteEl.textContent='📌 '+CFG.GIFT_NOTE;
+
+let giftShuffled=[], giftOpened=[false,false], giftOpening=[false,false], giftChosen=-1, giftFxRaf=0;
+function stopGiftFx(){
+  cancelAnimationFrame(giftFxRaf); giftFxRaf=0;
+  if(giftFxCanvas){ const ctx=giftFxCanvas.getContext('2d'); ctx&&ctx.clearRect(0,0,giftFxCanvas.width,giftFxCanvas.height); }
+}
+function launchGiftConfetti(origins=[0.3,0.7]){
+  if(motion.matches||!giftFxCanvas||!gift) return;
+  stopGiftFx();
+  giftFxCanvas.width=gift.clientWidth||600; giftFxCanvas.height=gift.clientHeight||420;
+  const ctx=giftFxCanvas.getContext('2d'), w=giftFxCanvas.width, h=giftFxCanvas.height;
+  const colors=['#e9c46a','#c0453d','#2f5d45','#fff4d8','#f6b3b3','#ffd36b'];
+  const parts=[];
+  for(const ox of origins){
+    const bx=w*ox;
+    for(let i=0;i<36;i++){
+      const a=Math.random()*Math.PI*2, sp=70+Math.random()*200;
+      parts.push({x:bx,y:h*0.42,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-65,g:200,life:1.3+Math.random()*0.65,size:3.5+Math.random()*3.5,c:colors[i%colors.length],rect:i%2===0});
+    }
+  }
+  let last=0;
+  function tick(ts){
+    const dt=last?Math.min(0.05,(ts-last)/1000):0.016; last=ts;
+    ctx.clearRect(0,0,w,h);
+    for(let i=parts.length-1;i>=0;i--){
+      const p=parts[i]; p.life-=dt;
+      if(p.life<=0){ parts.splice(i,1); continue; }
+      p.vy+=p.g*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+      ctx.globalAlpha=Math.min(1,p.life);
+      ctx.fillStyle=p.c;
+      if(p.rect) ctx.fillRect(p.x,p.y,p.size,p.size*1.4);
+      else { ctx.beginPath(); ctx.arc(p.x,p.y,p.size*0.6,0,Math.PI*2); ctx.fill(); }
+    }
+    ctx.globalAlpha=1;
+    if(parts.length) giftFxRaf=requestAnimationFrame(tick); else stopGiftFx();
+  }
+  giftFxRaf=requestAnimationFrame(tick);
+}
+function initGift(){
+  if(giftOpened.some(Boolean)) return; // Giữ nguyên trạng thái nếu quay lại xem
+  stopGiftFx();
+  giftShuffled=Math.random()<0.5?[giftPrizes[0],giftPrizes[1]]:[giftPrizes[1],giftPrizes[0]];
+  giftOpened=[false,false]; giftOpening=[false,false]; giftChosen=-1;
+  giftBagEls.forEach(btn=>{
+    btn.classList.remove('is-opening','is-opened','is-chosen','is-other');
+    const prizeBox=btn.querySelector('.bag-prize');
+    if(prizeBox) prizeBox.hidden=true;
+    const sub=btn.querySelector('.bag-sub');
+    if(sub) sub.textContent='Chạm để xé túi ✨';
+    const pick=btn.querySelector('.prize-pick');
+    if(pick) pick.textContent='💖 Chọn kèo này';
+  });
+  if(giftResultEl){ giftResultEl.hidden=true; giftResultEl.textContent=''; }
+}
+function choosePrize(idx){
+  giftChosen=idx;
+  const prize=giftShuffled[idx]||giftPrizes[idx%giftPrizes.length];
+  giftBagEls.forEach((b,i)=>{
+    b.classList.toggle('is-chosen',i===idx);
+    b.classList.toggle('is-other',i!==idx && giftOpened[i]);
+    const pick=b.querySelector('.prize-pick');
+    if(pick) pick.textContent=i===idx?'👑 Đã chốt kèo!':'💖 Đổi sang kèo này';
+  });
+  const otherSealed=!giftOpened[1-idx];
+  if(giftResultEl){
+    giftResultEl.textContent=otherSealed
+      ?`🎉 Bạn đang chọn: ${prize.icon} ${prize.title}! (Nhớ mở thử túi còn lại xem có thích hơn không nha 🎁)`
+      :`🎉 Đã chốt kèo: ${prize.icon} ${prize.title}! Chụp màn hình gửi lại để Tết về trả kèo nha 📸`;
+    giftResultEl.hidden=false;
+  }
+  playTone([523,659,784,1046,1318],0.34,0.07);
+  launchGiftConfetti([0.28,0.5,0.72]);
+}
+giftBagEls.forEach((btn,idx)=>{
+  btn.addEventListener('click',()=>{
+    if(giftOpening[idx]) return;
+    if(giftOpened[idx]){ choosePrize(idx); return; }
+    giftOpening[idx]=true;
+    const prize=giftShuffled[idx]||giftPrizes[idx%giftPrizes.length];
+    const reveal=()=>{
+      giftOpening[idx]=false;
+      giftOpened[idx]=true;
+      btn.classList.remove('is-opening');
+      btn.classList.add('is-opened');
+      const prizeBox=btn.querySelector('.bag-prize');
+      if(prizeBox){
+        prizeBox.querySelector('.prize-icon').textContent=prize.icon;
+        prizeBox.querySelector('.prize-title').textContent=prize.title;
+        prizeBox.querySelector('.prize-desc').textContent=prize.desc;
+        prizeBox.hidden=false;
+      }
+      const bothOpen=giftOpened[0]&&giftOpened[1];
+      if(giftResultEl){
+        giftResultEl.textContent=bothOpen
+          ?'✨ Cả 2 túi đã mở rồi! Bạn thích kèo nào nhất? Chạm vào phần quà để chốt kèo nha 💖'
+          :`😮 Bất ngờ chưa: ${prize.icon} ${prize.title}! Mở tiếp túi còn lại xem bên kia có gì nha 🎁`;
+        giftResultEl.hidden=false;
+      }
+      playTone([523,659,784,1046],0.3,0.07);
+      launchGiftConfetti([idx===0?0.3:0.7]);
+    };
+    if(motion.matches){ reveal(); return; }
+    btn.classList.add('is-opening');
+    playTone([392,494,587],0.16,0.05);
+    setTimeout(reveal,600);
+  });
+});
+document.querySelectorAll('[data-go-gift]').forEach(btn=>{
+  if(gift) btn.addEventListener('click',()=>goTo(gift,giftBackBtn));
+});
+if(giftBackBtn) giftBackBtn.addEventListener('click',()=>goTo(inside,backBtn));

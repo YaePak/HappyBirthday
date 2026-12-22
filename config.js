@@ -61,5 +61,20 @@ window.BIRTHDAY_CONFIG = {
     "🌟 10 sao: Chúc Lùn tuổi mới ăn ngon ngủ kỹ, lúc nào cũng tràn đầy năng lượng!",
     "💫 15 sao: Chúc Bé lười biếng luôn được cưng chiều và bình an mỗi ngày!",
     "🎄 20 sao: Giáng sinh an lành & sinh nhật thật đáng nhớ nhé Hồng Hạ!"
+  ],
+
+  // 9. Slide cuối: Túi mù quà tặng
+  GIFT_NOTE: "Hẹn Tết về trả kèo sau nha!",
+  GIFT_PRIZES: [
+    {
+      icon: "🎬",
+      title: "Đi coi phim",
+      desc: "Bao vé xem phim tự chọn + bắp nước luôn nha!"
+    },
+    {
+      icon: "🍽️",
+      title: "Bao 1 bữa ăn & cafe",
+      desc: "Dẫn đi ăn ngon rồi ghé cafe tám chuyện thả ga!"
+    }
   ]
 };
